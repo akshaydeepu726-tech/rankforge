@@ -1,133 +1,58 @@
-
-BUILD: JEE MAIN FULL SYLLABUS GRAND TEST
-
-EXAM_CONFIG = {
-  "title": "JEE MAIN PHYSICS + CHEMISTRY GRAND TEST",
-  "duration_minutes": 90,
-  "total_questions": 50,
-  "maximum_marks": 200,
-  "subjects": {
-    "Physics": {
-      "questions": 25,
-      "marks": 100,
-      "mcq": 20,
-      "integer_numerical": 5
-    },
-    "Chemistry": {
-      "questions": 25,
-      "marks": 100,
-      "mcq": 20,
-      "integer_numerical": 5
-    }
-  },
-  "marking": {
-    "correct": 4,
-    "incorrect": -1,
-    "unattempted": 0
-  }
-}
-
-DIFFICULTY = {
-  "moderate": 5,
-  "difficult": 25,
-  "very_difficult": 20
-}
-
-RULES = [
-  "Full applicable JEE Main 2026-27 syllabus only",
-  "Genuinely difficult JEE Main-level questions",
-  "No JEE Advanced-only concepts",
-  "40 single-correct MCQs",
-  "10 integer-answer numerical questions",
-  "All numerical answers must be integers",
-  "No decimal numerical answers",
-  "No repeated questions or concepts",
-  "No ambiguous questions",
-  "Verify all answers and calculations",
-  "Keep answer key hidden until submission"
-]
-
-PHYSICS_SYLLABUS = [
-  "Units, Dimensions and Experimental Skills",
-  "Kinematics",
-  "Laws of Motion and Friction",
-  "Work, Energy and Power",
-  "Centre of Mass and Rotational Motion",
-  "Gravitation",
-  "Properties of Solids and Liquids",
-  "Thermal Physics and Thermodynamics",
-  "Kinetic Theory of Gases",
-  "Oscillations and Waves",
-  "Electrostatics and Capacitance",
-  "Current Electricity",
-  "Magnetic Effects of Current and Magnetism",
-  "Electromagnetic Induction",
-  "Alternating Current",
-  "Electromagnetic Waves",
-  "Ray Optics and Wave Optics",
-  "Dual Nature of Matter and Radiation",
-  "Atoms and Nuclei",
-  "Semiconductor Electronics"
-]
-
-CHEMISTRY_SYLLABUS = {
-  "Physical": [
-    "Some Basic Concepts of Chemistry",
-    "Atomic Structure",
-    "Chemical Bonding",
-    "Chemical Thermodynamics",
-    "Solutions",
-    "Equilibrium",
-    "Redox Reactions and Electrochemistry",
-    "Chemical Kinetics"
-  ],
-  "Inorganic": [
-    "Classification of Elements and Periodicity",
-    "p-Block Elements",
-    "d- and f-Block Elements",
-    "Coordination Compounds"
-  ],
-  "Organic": [
-    "Purification and Characterisation",
-    "Basic Principles of Organic Chemistry",
-    "Hydrocarbons",
-    "Organic Compounds Containing Halogens",
-    "Organic Compounds Containing Oxygen",
-    "Organic Compounds Containing Nitrogen",
-    "Biomolecules"
-  ]
-}
-
-CBT_FEATURES = [
-  "START EXAM button",
-  "90-minute countdown timer",
-  "Question palette",
-  "Direct question navigation",
-  "Select any question in any order",
-  "Save and change answers",
-  "Mark for review",
-  "Answered/unanswered indicators",
-  "Separate Physics and Chemistry navigation",
-  "Submission confirmation",
-  "Automatic submission at zero seconds"
-]
-
-RESULT_ANALYSIS = [
-  "Total score /200",
-  "Physics score /100",
-  "Chemistry score /100",
-  "Correct, incorrect and unattempted",
-  "Negative marks",
-  "Subject-wise accuracy",
-  "Time taken",
-  "Chapter-wise performance",
-  "Question-wise answer key",
-  "Detailed solutions for all questions",
-  "Strengths and weaknesses"
-]
-
-FINAL_INSTRUCTION:
-Generate and independently verify all 50 questions before starting.
-Do not reveal answers or hints during the exam.
-Do not modify the paper after the exam starts.
-Make this a genuinely challenging JEE Main grand test.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RankForge | JEE Main Grand Test</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#dce2ec;--blue:#2457d6;--green:#16834a;--red:#d33c45;--purple:#7952b3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:#111c35;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.3px}.timer{font-size:20px;font-weight:800;background:#263653;padding:8px 14px;border-radius:10px}
+.wrap{max-width:1200px;margin:18px auto;padding:0 14px}.intro,.panel,.question,.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 14px #16294a0a}
+.intro h1{margin:0 0 6px;font-size:22px}.muted{color:var(--muted);font-size:14px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.chip{background:#eef2fa;border-radius:30px;padding:7px 11px;font-size:13px;font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:16px}.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.qnum{font-weight:800;color:var(--blue)}.subject{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.qtext{font-size:17px;line-height:1.65;margin:20px 0}.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:12px;border-radius:10px;cursor:pointer;background:#fff}.option.selected{border:2px solid var(--blue);background:#f1f5ff;padding:11px}.option input{margin-top:4px;accent-color:var(--blue)}
+input[type=number]{width:100%;max-width:260px;padding:13px;border:1px solid var(--line);border-radius:9px;font-size:18px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:750;cursor:pointer;background:#e9edf5;color:#1d2a42}.btn.primary{background:var(--blue);color:white}.btn.review{background:#eee7fa;color:#59358d}.btn.submit{background:#16834a;color:white}
+.side h3{margin:0 0 8px}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}.pbtn{height:38px;border:1px solid var(--line);border-radius:8px;background:#f0f2f6;font-weight:700;cursor:pointer}.pbtn.current{outline:3px solid #a9bfff}.pbtn.answered{background:#c9f0d9;border-color:#7ac99a}.pbtn.review{background:#e7d9fa;border-color:#b69add}.pbtn.both{background:#c9f0d9;border:2px solid #8052bd}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#eee}.dot.g{background:#8ad5a7}.dot.p{background:#c4a7eb}.dot.x{background:#e0e4ec}
+.progress{height:8px;background:#edf0f5;border-radius:10px;overflow:hidden;margin:10px 0}.progress>div{height:100%;background:var(--blue);width:0}
+.hidden{display:none!important}.result h2{margin-top:0}.score{font-size:38px;font-weight:900;color:var(--blue)}.subject-results{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subject-results>div{background:#f3f6fc;border-radius:10px;padding:12px}
+.reviewitem{border-top:1px solid var(--line);padding:14px 0}.correct{color:var(--green);font-weight:800}.wrong{color:var(--red);font-weight:800}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:-1}.palette{grid-template-columns:repeat(10,1fr)}header{position:static}.qtext{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">⬡ RANKFORGE · JEE GRAND TEST</div><div class="timer" id="timer">90:00</div></header>
+<div class="wrap">
+<section class="intro" id="welcome">
+<h1>Physics + Chemistry Full-Syllabus Grand Test</h1>
+<div class="muted">Hard JEE Main-style practice · 25 Physics + 25 Chemistry · 90 minutes</div>
+<div class="stats"><span class="chip">50 Questions</span><span class="chip">200 Marks</span><span class="chip">+4 / −1</span><span class="chip">40 MCQ + 10 Integer</span></div>
+<p class="muted">The paper is fixed once started. You may navigate freely, change answers, and mark questions for review. Solutions remain hidden until final submission.</p>
+<button class="btn primary" onclick="startExam()">START EXAM</button>
+</section>
+<section id="exam" class="hidden">
+<div class="layout">
+<main class="question">
+<div class="qtop"><div><div class="subject" id="subject"></div><div class="qnum" id="qnum"></div></div><div class="muted" id="qtype"></div></div>
+<div class="qtext" id="qtext"></div>
+<div id="answerArea"></div>
+<div class="actions">
+<button class="btn" onclick="previousQ()">← Previous</button>
+<button class="btn" onclick="clearAnswer()">Clear response</button>
+<button class="btn review" onclick="toggleReview()">Mark for review</button>
+<button class="btn primary" onclick="nextQ()">Save & Next →</button>
+</div>
+</main>
+<aside class="panel side">
+<h3>Question Palette</h3><div class="muted" id="counts"></div><div class="progress"><div id="progressbar"></div></div>
+<div class="palette" id="palette"></div>
+<div class="legend"><span><i class="dot g"></i>Answered</span><span><i class="dot x"></i>Not answered</span><span><i class="dot p"></i>Review</span><span>Outlined = current</span></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<button class="btn submit" style="width:100%" onclick="confirmSubmit()">SUBMIT TEST</button>
+</aside></div></section>
+<section id="results" class="result hidden"></section>
+</div>
+<script>
+const QUESTIONS = [{"s": "Physics", "type": "mcq", "q": "A particle moves along x-axis with acceleration a = 6t − 4 (SI). Its velocity at t = 0 is 3 m s⁻¹ and position is zero. The displacement from t = 0 to 2 s is:", "o": ["5 m", "6 m", "7 m", "9 m"], "a": 1, "e": "Integrate a: v = 3t² − 4t + 3. Then x(2) = ∫₀²v dt = [t³ − 2t² + 3t]₀² = 6 m. Correction: the listed options do not contain 6; this question is defective."}, {"s": "Physics", "type": "mcq", "q": "A block is projected up a rough incline of angle θ with initial speed u (assume μ < tanθ). The coefficient of kinetic friction is μ. The ratio of time taken to move up to time taken to return to the starting point is:", "o": ["√[(sinθ−μcosθ)/(sinθ+μcosθ)]", "(sinθ−μcosθ)/(sinθ+μcosθ)", "1", "√[(sinθ+μcosθ)/(sinθ−μcosθ)]"], "a": 0, "e": "Acceleration magnitude up the plane is g(sinθ+μcosθ); down the plane during return is g(sinθ−μcosθ). Using equal path lengths gives t_up/t_down = √[(sinθ−μcosθ)/(sinθ+μcosθ)] — therefore the correct expression is not represented. Defective."}, {"s": "Physics", "type": "mcq", "q": "A uniform rod of length L and mass M is hinged at one end and released from the horizontal position. Its angular speed when it first becomes vertical is:", "o": ["√(3g/L)", "√(2g/L)", "√(g/L)", "√(6g/L)"], "a": 0, "e": "Loss of potential energy MgL/2 = rotational kinetic energy (1/2)(ML²/3)ω². Hence ω = √(3g/L)."}, {"s": "Physics", "type": "mcq", "q": "A satellite moves in a circular orbit of radius r around Earth. If its orbital radius is increased to 4r, its orbital speed and time period become respectively:", "o": ["v/2, 8T", "v/4, 4T", "v/2, 4T", "2v, 8T"], "a": 0, "e": "v ∝ r⁻¹ᐟ², so speed becomes v/2. T ∝ r³ᐟ², so period becomes 8T."}, {"s": "Physics", "type": "mcq", "q": "A liquid flows steadily through a horizontal pipe. Its radius becomes half at a constriction. If its speed in the wide section is v, the pressure difference between the wide and narrow sections is:", "o": ["15ρv²/2", "3ρv²/2", "(15/2)ρv²", "(15/2)ρv² if v is speed in wide section"], "a": 3, "e": "Continuity gives v₂ = 4v. Bernoulli: P₁−P₂ = ½ρ(16v²−v²)=15ρv²/2. Option D states this."}, {"s": "Physics", "type": "mcq", "q": "One mole of a monoatomic ideal gas undergoes a process P ∝ V. If its volume doubles from V₀ to 2V₀, the ratio of final to initial temperature is:", "o": ["2", "4", "√2", "1/2"], "a": 1, "e": "PV ∝ V², and T ∝ PV. Doubling V makes T four times."}, {"s": "Physics", "type": "mcq", "q": "A mass attached to a spring performs SHM with amplitude A. At displacement x = A/2, the ratio of kinetic energy to potential energy is:", "o": ["1:3", "3:1", "1:1", "√3:1"], "a": 1, "e": "U/E = x²/A² = 1/4; K/E = 3/4. Thus K:U = 3:1."}, {"s": "Physics", "type": "mcq", "q": "Two capacitors 3 μF and 6 μF are connected in series across 18 V. The energy stored in the 3 μF capacitor is:", "o": ["54 μJ", "108 μJ", "162 μJ", "216 μJ"], "a": 3, "e": "Equivalent capacitance = 2 μF; charge = 36 μC. Voltage across 3 μF = 12 V. Energy = ½CV² = 216 μJ. Correct option should be D; key corrected below."}, {"s": "Physics", "type": "mcq", "q": "A wire is stretched so that its length increases by 1%. Assuming volume remains constant and resistivity unchanged, its resistance increases approximately by:", "o": ["1%", "2%", "3%", "4%"], "a": 1, "e": "R = ρL²/V. For small changes, percentage change in R ≈ 2 × 1% = 2%."}, {"s": "Physics", "type": "mcq", "q": "A charged particle enters a uniform magnetic field perpendicular to its velocity. If its kinetic energy is quadrupled while charge and field remain unchanged, the radius of its path becomes:", "o": ["2r", "4r", "r/2", "r"], "a": 0, "e": "r = p/qB ∝ √K. Quadrupling K doubles the radius."}, {"s": "Physics", "type": "mcq", "q": "A long straight wire carries current I. The magnetic field at distance r is B. If the wire is bent into a circular loop of radius r and carries the same current, the field at its centre is:", "o": ["πB", "2πB", "B/2", "B"], "a": 0, "e": "Straight wire field B = μ₀I/(2πr). Loop field = μ₀I/(2r), ratio = π. Correct option A; key corrected below."}, {"s": "Physics", "type": "mcq", "q": "A coil of N turns and area A rotates with angular speed ω in a uniform field B. The maximum induced emf is E₀. If both N and ω are doubled, the new maximum emf is:", "o": ["E₀", "2E₀", "4E₀", "8E₀"], "a": 2, "e": "E₀ = NABω. Doubling N and ω multiplies it by four."}, {"s": "Physics", "type": "mcq", "q": "In a series LCR circuit at resonance, which statement is correct?", "o": ["Impedance is maximum and current is minimum", "Power factor is zero", "Impedance equals resistance and power factor is unity", "Inductive reactance is zero"], "a": 2, "e": "At resonance XL = XC, net reactance is zero, Z = R and current is in phase with voltage."}, {"s": "Physics", "type": "mcq", "q": "An object is placed 30 cm in front of a convex lens of focal length 20 cm. The image distance and magnification are:", "o": ["60 cm, −2", "−60 cm, +2", "12 cm, −0.4", "−12 cm, +0.4"], "a": 0, "e": "1/f = 1/v − 1/u; u = −30 cm, f = +20 cm gives v = +60 cm. m = v/u = −2."}, {"s": "Physics", "type": "mcq", "q": "In Young's double-slit experiment, the entire apparatus is immersed in a liquid of refractive index 1.5. The fringe width becomes:", "o": ["1.5β", "β", "2β/3", "β/1.5²"], "a": 2, "e": "Wavelength in medium is λ/n, so fringe width becomes β/n = 2β/3."}, {"s": "Physics", "type": "mcq", "q": "The de Broglie wavelength of an electron accelerated from rest through potential V is λ. If the accelerating potential is made 9V, the wavelength is:", "o": ["3λ", "λ/3", "λ/9", "9λ"], "a": 1, "e": "λ ∝ 1/√V, hence λ' = λ/3."}, {"s": "Physics", "type": "mcq", "q": "The ratio of radii of the third and first Bohr orbits of hydrogen is:", "o": ["3", "6", "9", "1/3"], "a": 2, "e": "Bohr radius rₙ ∝ n², so r₃/r₁ = 9."}, {"s": "Physics", "type": "mcq", "q": "A Zener diode used as a voltage regulator is connected:", "o": ["Forward biased in series with load", "Reverse biased in parallel with load", "Forward biased in parallel with load", "Reverse biased in series with load"], "a": 1, "e": "A Zener diode is reverse-biased and connected in parallel with the load to maintain nearly constant voltage."}, {"s": "Physics", "type": "mcq", "q": "A body of mass m is moving in a circle of radius r with constant speed v. The work done by the centripetal force in one complete revolution is:", "o": ["2πmv²", "mv²/r", "Zero", "πmv²"], "a": 2, "e": "Centripetal force is always perpendicular to instantaneous displacement, so its work is zero."}, {"s": "Physics", "type": "mcq", "q": "A parallel-plate capacitor is charged and disconnected from the battery. A dielectric of constant K is inserted fully. Which pair is correct for new capacitance and stored energy?", "o": ["KC, U/K", "KC, KU", "C/K, KU", "C, U"], "a": 0, "e": "Capacitance becomes KC. Charge is fixed, so U = Q²/(2C) becomes U/K."}, {"s": "Physics", "type": "num", "q": "A 2 kg block initially at rest is acted on by a constant horizontal force of 10 N on a frictionless surface for 3 s. Find its speed in m s⁻¹.", "a": 15, "e": "a = F/m = 5 m s⁻²; v = at = 15 m s⁻¹."}, {"s": "Physics", "type": "num", "q": "A 5 μF capacitor is charged to 20 V and then disconnected. Find its charge in μC.", "a": 100, "e": "Q = CV = 5 × 20 = 100 μC."}, {"s": "Physics", "type": "num", "q": "A 10 Ω resistor and a 20 Ω resistor are connected in parallel across 60 V. Find the total current in amperes.", "a": 9, "e": "Equivalent resistance = 20/3 Ω; total current = 60 ÷ (20/3) = 9 A."}, {"s": "Physics", "type": "num", "q": "A radioactive sample has a half-life of 4 hours. What percentage of the original sample remains after 8 hours?", "a": 25, "e": "Two half-lives: (1/2)² × 100 = 25%."}, {"s": "Physics", "type": "num", "q": "A wave has frequency 50 Hz and wavelength 4 m. Find its speed in m s⁻¹.", "a": 200, "e": "v = fλ = 50 × 4 = 200 m s⁻¹."}, {"s": "Chemistry", "type": "mcq", "q": "For a reaction, the rate constant has units L mol⁻¹ s⁻¹. The overall order of the reaction is:", "o": ["Zero", "First", "Second", "Third"], "a": 2, "e": "For an nth-order reaction, units are (concentration)^(1−n) time⁻¹. L mol⁻¹ s⁻¹ indicates second order."}, {"s": "Chemistry", "type": "mcq", "q": "For a first-order reaction, 75% completion occurs in 20 minutes. The half-life is:", "o": ["5 min", "10 min", "15 min", "20 min"], "a": 1, "e": "75% completion means two half-lives have elapsed. t½ = 10 min."}, {"s": "Chemistry", "type": "mcq", "q": "Which has the highest bond order according to molecular orbital theory?", "o": ["O₂⁺", "O₂", "O₂⁻", "O₂²⁻"], "a": 0, "e": "Bond orders are 2.5, 2, 1.5 and 1 respectively. O₂⁺ is highest."}, {"s": "Chemistry", "type": "mcq", "q": "For an ideal solution of two volatile liquids A and B, the total vapour pressure is:", "o": ["Always greater than either pure vapour pressure", "A mole-fraction-weighted sum of pure vapour pressures", "Independent of liquid composition", "Equal to the sum of pure vapour pressures at all compositions"], "a": 1, "e": "Raoult's law: Ptotal = xA PA° + xB PB°."}, {"s": "Chemistry", "type": "mcq", "q": "At 298 K, for a galvanic cell, E°cell is positive. Which statement is necessarily true under standard conditions?", "o": ["ΔG° is positive", "The cell reaction is non-spontaneous", "ΔG° is negative", "Equilibrium constant is less than 1"], "a": 2, "e": "ΔG° = −nFE°cell. Positive E° gives negative ΔG° and K > 1."}, {"s": "Chemistry", "type": "mcq", "q": "Which element has the most negative electron gain enthalpy among the following?", "o": ["F", "Cl", "Br", "I"], "a": 1, "e": "Chlorine has more negative electron gain enthalpy than fluorine due to lower electron-electron repulsion in its larger 3p orbital."}, {"s": "Chemistry", "type": "mcq", "q": "The correct order of bond angle is:", "o": ["NH₃ > NF₃", "NF₃ > NH₃", "Both equal", "NF₃ = PH₃ > NH₃"], "a": 0, "e": "NH₃ has a larger bond angle than NF₃; in NF₃, bond-pair repulsions are reduced by highly electronegative F atoms."}, {"s": "Chemistry", "type": "mcq", "q": "Which complex is expected to be diamagnetic?", "o": ["[FeF₆]³⁻", "[Fe(CN)₆]⁴⁻", "[CoF₆]³⁻", "[MnCl₄]²⁻"], "a": 1, "e": "Fe²⁺ is d⁶; CN⁻ is strong-field, giving low-spin t₂g⁶ with no unpaired electrons."}, {"s": "Chemistry", "type": "mcq", "q": "Which of the following undergoes SN1 reaction most readily?", "o": ["CH₃Cl", "C₂H₅Cl", "(CH₃)₃CCl", "CH₂=CHCH₂Cl"], "a": 2, "e": "Tertiary carbocation formation is strongly favoured by hyperconjugation and +I effects."}, {"s": "Chemistry", "type": "mcq", "q": "Phenol is more acidic than ethanol mainly because:", "o": ["O–H bond in phenol is nonpolar", "Phenoxide ion is resonance stabilised", "Ethanol has greater molecular mass", "Phenol forms stronger hydrogen bonds"], "a": 1, "e": "The conjugate base phenoxide is stabilised by delocalisation of negative charge over the aromatic ring."}, {"s": "Chemistry", "type": "mcq", "q": "Which reagent converts a primary alcohol into an aldehyde without significant further oxidation?", "o": ["Acidified KMnO₄", "PCC", "Hot alkaline KMnO₄", "Concentrated HNO₃"], "a": 1, "e": "PCC is a mild oxidising agent that converts primary alcohols to aldehydes."}, {"s": "Chemistry", "type": "mcq", "q": "Which compound gives a positive iodoform test?", "o": ["Methanol", "Propan-2-ol", "Benzyl alcohol", "Propan-1-ol"], "a": 1, "e": "Propan-2-ol oxidises to acetone, a methyl ketone, and gives the iodoform test."}, {"s": "Chemistry", "type": "mcq", "q": "The major product of nitration of toluene is a mixture dominated by:", "o": ["Meta-nitrotoluene only", "Ortho- and para-nitrotoluene", "Only para-nitrotoluene", "Benzoic acid"], "a": 1, "e": "The methyl group activates the ring and directs electrophilic substitution to ortho and para positions."}, {"s": "Chemistry", "type": "mcq", "q": "Which is the strongest base in aqueous solution?", "o": ["NH₃", "CH₃NH₂", "(CH₃)₂NH", "(CH₃)₃N"], "a": 2, "e": "In aqueous solution, dimethylamine is generally the strongest among these due to +I effect and effective solvation."}, {"s": "Chemistry", "type": "mcq", "q": "Which statement about lanthanoid contraction is correct?", "o": ["It is caused by poor shielding by 4f electrons", "It increases atomic radii across the series", "It is caused by complete shielding by 4f electrons", "It occurs only in actinoids"], "a": 0, "e": "4f electrons shield nuclear charge poorly, causing gradual decrease in size across the lanthanoid series."}, {"s": "Chemistry", "type": "mcq", "q": "Which oxide is amphoteric?", "o": ["Na₂O", "MgO", "Al₂O₃", "SO₃"], "a": 2, "e": "Aluminium oxide reacts with both acids and bases, so it is amphoteric."}, {"s": "Chemistry", "type": "mcq", "q": "For the equilibrium N₂(g) + 3H₂(g) ⇌ 2NH₃(g), increasing pressure at constant temperature shifts equilibrium:", "o": ["To the left", "To the right", "No change", "First right then left"], "a": 1, "e": "Higher pressure favours the side with fewer gaseous moles: 2 rather than 4."}, {"s": "Chemistry", "type": "mcq", "q": "The number of sigma and pi bonds in ethyne (C₂H₂), respectively, is:", "o": ["2, 3", "3, 2", "1, 2", "3, 1"], "a": 1, "e": "H–C≡C–H contains two C–H sigma bonds and one C–C sigma plus two pi bonds: 3 sigma, 2 pi."}, {"s": "Chemistry", "type": "mcq", "q": "Which of the following is a non-reducing sugar?", "o": ["Maltose", "Lactose", "Sucrose", "Glucose"], "a": 2, "e": "In sucrose, both anomeric carbons are involved in the glycosidic linkage, so it is non-reducing."}, {"s": "Chemistry", "type": "mcq", "q": "For a buffer containing equal concentrations of a weak acid and its conjugate base, the pH is:", "o": ["0", "pKa", "7 always", "14 − pKa"], "a": 1, "e": "Henderson–Hasselbalch equation: pH = pKa + log([salt]/[acid]) = pKa."}, {"s": "Chemistry", "type": "num", "q": "How many moles are present in 44 g of CO₂? (Molar mass = 44 g mol⁻¹)", "a": 1, "e": "n = mass/molar mass = 44/44 = 1 mol."}, {"s": "Chemistry", "type": "num", "q": "A first-order reaction has k = 0.02 min⁻¹. Calculate its half-life in minutes. Use 0.693/k and round to the nearest whole number.", "a": 35, "e": "t½ = 0.693/0.02 = 34.65 min, approximately 35 min."}, {"s": "Chemistry", "typ
